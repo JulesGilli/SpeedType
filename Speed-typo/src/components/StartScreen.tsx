@@ -67,19 +67,6 @@ const StartScreen: React.FC<StartScreenProps> = ({
           {t('start')}
         </motion.button>
       </motion.div>
-
-      {/* Crédit discret vers le site de l'auteur. */}
-      <motion.a
-        href="https://www.gillijules.com/"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="inline-block text-[11px] text-gray-500/70 hover:text-gray-300 transition-colors"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1, duration: 0.8 }}
-      >
-        gillijules.com
-      </motion.a>
     </div>
   );
 };

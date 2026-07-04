@@ -198,6 +198,15 @@ function App() {
                 </div>
                 <LanguageSelector />
                 <BackgroundToggle enabled={bgEnabled} onToggle={toggleBackground} />
+                {/* Crédit discret vers le site de l'auteur, sous l'option de fond. */}
+                <a
+                  href="https://www.gillijules.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="fixed top-28 left-4 z-50 text-[11px] text-gray-500/70 hover:text-gray-300 transition-colors"
+                >
+                  gillijules.com
+                </a>
                 <HardcoreButton
                   unlocked={hardcoreUnlocked}
                   onClick={() => {
