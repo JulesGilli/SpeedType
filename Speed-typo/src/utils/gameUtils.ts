@@ -66,6 +66,33 @@ const MODE_WORDS: Record<GameMode, string[]> = {
     "fraise", "carotte", "tomate", "salade", "fromage", "baguette", "lumiere",
   ],
   endless: [], // le mode endless utilise ses propres phrases
+  // Mode Fixe : liste courte et STABLE. Volontairement limitée pour que les
+  // joueurs finissent par la connaître par cœur et exploser leurs scores.
+  fixe: [
+    "rizz", "sigma", "gyatt", "based", "sus", "npc", "drip", "aura", "sheesh", "bussin",
+    "mid", "cap", "goat", "yeet", "slay", "vibe", "chad", "cringe", "ratio", "bet",
+    "cooked", "delulu", "mewing", "mogging", "glaze", "huzz", "skibidi", "ohio", "fanum", "grind",
+    "clutch", "noob", "buff", "nerf", "combo", "sauce",
+  ],
+  chiffres: [], // généré à la volée (nombres de 3 à 8 chiffres)
+  // Mode Miroir : mots simples d'un seul tenant (le joueur doit les taper à l'envers).
+  miroir: [
+    "monde", "clavier", "vitesse", "cosmos", "galaxie", "pixel", "ninja", "dragon", "matrix",
+    "turbo", "laser", "prisme", "vortex", "photon", "quantum", "nebula", "orage", "flamme",
+    "cobra", "tigre", "jade", "onyx", "piano", "givre",
+  ],
+};
+
+// Modes dont le pool est autonome : on n'y mélange PAS les mots communs
+// (mots courts mémorisables pour Fixe ; mots simples sans espace pour Miroir).
+const DEDICATED_ONLY: GameMode[] = ['fixe', 'miroir'];
+
+// Nombre aléatoire de 3 à 8 chiffres (1er chiffre non nul pour rester naturel).
+const getRandomNumber = () => {
+  const len = 3 + Math.floor(Math.random() * 6); // 3..8
+  let s = String(1 + Math.floor(Math.random() * 9));
+  for (let i = 1; i < len; i++) s += Math.floor(Math.random() * 10);
+  return s;
 };
 
 const shuffle = <T,>(arr: T[]): T[] => {
@@ -83,9 +110,14 @@ const bags: Partial<Record<GameMode, string[]>> = {};
 // Tire un mot pour un mode donné, sans répétition tant que le pool n'est pas épuisé.
 // Accepte aussi les modes hardcore (chaos/sudden) -> pool commun.
 export const getRandomWord = (mode: string = 'classique') => {
+  // Mode Chiffres : rien à mémoriser, on génère un nombre à la volée.
+  if (mode === 'chiffres') return getRandomNumber();
+
   let bag = bags[mode as GameMode];
   if (!bag || bag.length === 0) {
-    bag = shuffle([...COMMON_WORDS, ...(MODE_WORDS[mode as GameMode] ?? [])]);
+    // Les modes autonomes n'utilisent QUE leur propre liste (pas les mots communs).
+    const base = DEDICATED_ONLY.includes(mode as GameMode) ? [] : COMMON_WORDS;
+    bag = shuffle([...base, ...(MODE_WORDS[mode as GameMode] ?? [])]);
     bags[mode as GameMode] = bag;
   }
   return bag.pop() as string;

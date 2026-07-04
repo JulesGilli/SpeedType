@@ -19,7 +19,7 @@ const PERIODS: { key: LeaderboardPeriod; tkey: string }[] = [
   { key: 'all', tkey: 'periodAll' },
 ];
 
-const MODES: GameMode[] = ['classique', 'inversé', 'leet', 'memoire', 'blind', 'endless'];
+const MODES: GameMode[] = ['classique', 'inversé', 'leet', 'memoire', 'blind', 'endless', 'fixe', 'chiffres', 'miroir'];
 
 const GRID = 'grid grid-cols-[2rem_1fr_4.5rem_3.5rem] gap-2 px-3 py-2 items-center';
 

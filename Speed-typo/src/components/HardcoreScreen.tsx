@@ -11,11 +11,12 @@ interface HardcoreScreenProps {
 const HardcoreScreen: React.FC<HardcoreScreenProps> = ({ onPick, onBack }) => {
   const { t } = useI18n();
 
+  // Le mode Boss est volontairement retiré de l'écran hardcore (gardé pour un
+  // futur projet) : son code reste en place mais n'est plus proposé ici.
   const cards: { mode: HardcoreMode; title: string; desc: string }[] = [
     { mode: 'chaos', title: t('chaosTitle'), desc: t('chaosDesc') },
     { mode: 'sudden', title: t('suddenTitle'), desc: t('suddenDesc') },
     { mode: 'blitz', title: t('blitzTitle'), desc: t('blitzDesc') },
-    { mode: 'boss', title: t('bossTitle'), desc: t('bossDesc') },
   ];
 
   return (

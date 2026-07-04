@@ -58,6 +58,7 @@ const fr: Dict = {
   tier_grandmaster: 'Grand Maître',
   tier_divin: 'Divin',
   tier_cosmique: 'Cosmique',
+  tier_omega: 'Oméga',
   globalMonthlyHint: 'Classement du mois — les rangs se réinitialisent chaque mois.',
   tabChallenges: 'Défis du mois',
   tabRanking: 'Classement défis',
@@ -219,6 +220,7 @@ const en: Dict = {
   tier_grandmaster: 'Grandmaster',
   tier_divin: 'Divine',
   tier_cosmique: 'Cosmic',
+  tier_omega: 'Omega',
   globalMonthlyHint: 'Monthly ranking — ranks reset every month.',
   tabChallenges: 'Challenges',
   tabRanking: 'Challenge ranking',
@@ -380,6 +382,7 @@ const es: Dict = {
   tier_grandmaster: 'Gran Maestro',
   tier_divin: 'Divino',
   tier_cosmique: 'Cósmico',
+  tier_omega: 'Omega',
   globalMonthlyHint: 'Clasificación del mes: los rangos se reinician cada mes.',
   tabChallenges: 'Retos del mes',
   tabRanking: 'Clasificación de retos',
@@ -541,6 +544,7 @@ const de: Dict = {
   tier_grandmaster: 'Großmeister',
   tier_divin: 'Göttlich',
   tier_cosmique: 'Kosmisch',
+  tier_omega: 'Omega',
   globalMonthlyHint: 'Monatsrangliste — die Ränge werden jeden Monat zurückgesetzt.',
   tabChallenges: 'Challenges',
   tabRanking: 'Challenge-Rangliste',
@@ -702,6 +706,7 @@ const it: Dict = {
   tier_grandmaster: 'Gran Maestro',
   tier_divin: 'Divino',
   tier_cosmique: 'Cosmico',
+  tier_omega: 'Omega',
   globalMonthlyHint: 'Classifica del mese — i gradi si azzerano ogni mese.',
   tabChallenges: 'Sfide del mese',
   tabRanking: 'Classifica sfide',
@@ -821,11 +826,11 @@ const it: Dict = {
 const DICTS: Record<Lang, Dict> = { fr, en, es, de, it };
 
 const MODE_LABELS: Record<Lang, Record<GameMode, string>> = {
-  fr: { classique: 'Classique', inversé: 'Inversé', leet: 'Leet', memoire: 'Mémoire', blind: 'Blind', endless: 'Phrase infinie' },
-  en: { classique: 'Classic', inversé: 'Reversed', leet: 'Leet', memoire: 'Memory', blind: 'Blind', endless: 'Endless' },
-  es: { classique: 'Clásico', inversé: 'Invertido', leet: 'Leet', memoire: 'Memoria', blind: 'A ciegas', endless: 'Frase infinita' },
-  de: { classique: 'Klassisch', inversé: 'Umgekehrt', leet: 'Leet', memoire: 'Gedächtnis', blind: 'Blind', endless: 'Endlos' },
-  it: { classique: 'Classico', inversé: 'Invertito', leet: 'Leet', memoire: 'Memoria', blind: 'Alla cieca', endless: 'Frase infinita' },
+  fr: { classique: 'Classique', inversé: 'Inversé', leet: 'Leet', memoire: 'Mémoire', blind: 'Blind', endless: 'Phrase infinie', fixe: 'Fixe', chiffres: 'Chiffres', miroir: 'Miroir' },
+  en: { classique: 'Classic', inversé: 'Reversed', leet: 'Leet', memoire: 'Memory', blind: 'Blind', endless: 'Endless', fixe: 'Fixed', chiffres: 'Numbers', miroir: 'Mirror' },
+  es: { classique: 'Clásico', inversé: 'Invertido', leet: 'Leet', memoire: 'Memoria', blind: 'A ciegas', endless: 'Frase infinita', fixe: 'Fijo', chiffres: 'Números', miroir: 'Espejo' },
+  de: { classique: 'Klassisch', inversé: 'Umgekehrt', leet: 'Leet', memoire: 'Gedächtnis', blind: 'Blind', endless: 'Endlos', fixe: 'Fest', chiffres: 'Zahlen', miroir: 'Spiegel' },
+  it: { classique: 'Classico', inversé: 'Invertito', leet: 'Leet', memoire: 'Memoria', blind: 'Alla cieca', endless: 'Frase infinita', fixe: 'Fisso', chiffres: 'Numeri', miroir: 'Specchio' },
 };
 
 const MODE_DESC: Record<Lang, Partial<Record<GameMode, string[]>>> = {
@@ -836,6 +841,9 @@ const MODE_DESC: Record<Lang, Partial<Record<GameMode, string[]>>> = {
     memoire: ['Les mots s’affichent brièvement puis disparaissent.', 'Mémorise-les et tape-les de tête.'],
     blind: ['Tu ne verras pas ce que tu tapes.', 'Fais confiance à ta mémoire musculaire.'],
     endless: ['Un long texte défile en continu : tape-le sans t’arrêter.', 'Va le plus loin possible avant la fin — distance et MPM en direct !'],
+    fixe: ['Une petite liste de mots toujours identique.', 'À force de jouer tu la connaîtras par cœur et exploseras ton score !'],
+    chiffres: ['Uniquement des nombres de 3 à 8 chiffres.', 'Tape-les vite et sans faute pour enchaîner les combos !'],
+    miroir: ['Le mot est affiché à l’endroit… mais tu dois le taper à l’envers.', 'Ex : "monde" → tape "ednom". Concentration maximale !'],
   },
   en: {
     classique: ['Type the words shown on screen.', 'Type fast to chain combos and earn more points!'],
@@ -844,6 +852,9 @@ const MODE_DESC: Record<Lang, Partial<Record<GameMode, string[]>>> = {
     memoire: ['Words appear briefly then vanish.', 'Memorize them and type from memory.'],
     blind: ['You won’t see what you type.', 'Trust your muscle memory.'],
     endless: ['A long text scrolls endlessly: keep typing it.', 'Go as far as you can before time runs out — live distance and WPM!'],
+    fixe: ['A short word list that never changes.', 'Play it enough and you’ll know it by heart — then smash your score!'],
+    chiffres: ['Only numbers, 3 to 8 digits long.', 'Type them fast and clean to chain combos!'],
+    miroir: ['The word is shown normally… but you must type it backwards.', 'E.g. "world" → type "dlrow". Full focus!'],
   },
   es: {
     classique: ['Escribe las palabras que aparecen en pantalla.', '¡Escribe rápido para encadenar combos y ganar más puntos!'],
@@ -852,6 +863,9 @@ const MODE_DESC: Record<Lang, Partial<Record<GameMode, string[]>>> = {
     memoire: ['Las palabras aparecen brevemente y desaparecen.', 'Memorízalas y escríbelas de memoria.'],
     blind: ['No verás lo que escribes.', 'Confía en tu memoria muscular.'],
     endless: ['Un texto largo se desplaza sin fin: sigue escribiéndolo.', '¡Llega lo más lejos posible antes de que acabe el tiempo!'],
+    fixe: ['Una lista corta de palabras que nunca cambia.', '¡Juega lo suficiente y te la sabrás de memoria para reventar tu récord!'],
+    chiffres: ['Solo números, de 3 a 8 cifras.', '¡Escríbelos rápido y sin fallos para encadenar combos!'],
+    miroir: ['La palabra se muestra normal… pero debes escribirla al revés.', 'Ej.: "mundo" → escribe "odnum". ¡Concentración máxima!'],
   },
   de: {
     classique: ['Tippe die Wörter auf dem Bildschirm.', 'Tippe schnell für Combos und mehr Punkte!'],
@@ -860,6 +874,9 @@ const MODE_DESC: Record<Lang, Partial<Record<GameMode, string[]>>> = {
     memoire: ['Wörter erscheinen kurz und verschwinden.', 'Merke sie dir und tippe aus dem Gedächtnis.'],
     blind: ['Du siehst nicht, was du tippst.', 'Vertraue deinem Muskelgedächtnis.'],
     endless: ['Ein langer Text läuft endlos: tippe ihn weiter.', 'Komm so weit wie möglich, bevor die Zeit abläuft!'],
+    fixe: ['Eine kurze Wortliste, die immer gleich bleibt.', 'Spiel oft genug und du kannst sie auswendig — dann knackst du deinen Score!'],
+    chiffres: ['Nur Zahlen mit 3 bis 8 Ziffern.', 'Tippe sie schnell und fehlerfrei für Combos!'],
+    miroir: ['Das Wort wird normal angezeigt… aber du musst es rückwärts tippen.', 'Z. B. "Welt" → tippe "tleW". Volle Konzentration!'],
   },
   it: {
     classique: ['Scrivi le parole mostrate a schermo.', 'Scrivi veloce per concatenare combo e fare più punti!'],
@@ -868,6 +885,9 @@ const MODE_DESC: Record<Lang, Partial<Record<GameMode, string[]>>> = {
     memoire: ['Le parole appaiono brevemente poi spariscono.', 'Memorizzale e scrivile a memoria.'],
     blind: ['Non vedrai ciò che scrivi.', 'Fidati della tua memoria muscolare.'],
     endless: ['Un testo lungo scorre senza fine: continua a scriverlo.', 'Vai più lontano possibile prima che scada il tempo!'],
+    fixe: ['Una breve lista di parole che non cambia mai.', 'Gioca abbastanza e la saprai a memoria: poi sfonda il tuo punteggio!'],
+    chiffres: ['Solo numeri, da 3 a 8 cifre.', 'Scrivili veloce e senza errori per concatenare combo!'],
+    miroir: ['La parola è mostrata normale… ma devi scriverla al contrario.', 'Es.: "mondo" → scrivi "odnom". Massima concentrazione!'],
   },
 };
 

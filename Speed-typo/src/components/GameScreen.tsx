@@ -36,7 +36,8 @@ const GameScreen: React.FC<GameScreenProps> = ({ onGameEnd, selectedMode, onStop
   const isBlind = selectedMode === 'blind' || selectedMode === 'chaos';
   const isSudden = selectedMode === 'sudden';
   const endedRef = useRef(false);
-  const [modifiedWord, setModifiedWord] = useState('');
+  const [modifiedWord, setModifiedWord] = useState('');   // ce qu'il faut TAPER
+  const [displayWord, setDisplayWord] = useState('');     // ce qui est AFFICHÉ
   const [userInput, setUserInput] = useState('');
   const [score, setScore] = useState(0);
   const [timeLeft, setTimeLeft] = useState(GAME_DURATION);
@@ -106,11 +107,21 @@ const GameScreen: React.FC<GameScreenProps> = ({ onGameEnd, selectedMode, onStop
     const reverseWords = selectedMode === 'inversé' || selectedMode === 'chaos';
     const { modified, isLeet, isReversed } = modifyWord(word, includeNumbers, reverseWords);
 
-    setModifiedWord(modified);
+    if (selectedMode === 'miroir') {
+      // Miroir : le mot est affiché normalement mais doit être tapé à l'envers.
+      setDisplayWord(word);
+      setModifiedWord(word.split('').reverse().join(''));
+      setWasLeet(false);
+      setWasReversed(true); // effort supplémentaire → bonus de score comme l'inversé
+    } else {
+      setDisplayWord(modified);
+      setModifiedWord(modified);
+      setWasLeet(isLeet);
+      setWasReversed(isReversed);
+    }
+
     setUserInput('');
     setLastWordTime(Date.now());
-    setWasLeet(isLeet);
-    setWasReversed(isReversed);
 
     if (isMemory) {
       setShowWord(true);
@@ -148,7 +159,7 @@ const GameScreen: React.FC<GameScreenProps> = ({ onGameEnd, selectedMode, onStop
 
       // Fait tomber le mot validé (effet gravité).
       const fid = fallIdRef.current++;
-      const droppedWord = modifiedWord;
+      const droppedWord = displayWord;
       const left = 30 + Math.random() * 40; // 30%–70%
       const rot = (Math.random() - 0.5) * 80; // -40°–40°
       setFallingWords(prev => [...prev, { id: fid, text: droppedWord, left, rot }]);
@@ -304,7 +315,7 @@ const GameScreen: React.FC<GameScreenProps> = ({ onGameEnd, selectedMode, onStop
           <div className="mb-8 text-center">
             <div className="text-sm text-gray-400 mb-2">{t('typeThisWord')}</div>
             {showWord ? (
-              <WordDisplay word={modifiedWord} />
+              <WordDisplay word={displayWord} />
             ) : (
               <div className="text-2xl font-bold text-gray-500">???</div>
             )}

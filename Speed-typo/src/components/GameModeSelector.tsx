@@ -9,7 +9,7 @@ interface GameModeSelectorProps {
 
 const GameModeSelector: React.FC<GameModeSelectorProps> = ({ selectedMode, onSelectMode }) => {
   const { modeLabel } = useI18n();
-  const modes: GameMode[] = ['classique', 'inversé', 'leet', 'memoire', 'blind', 'endless'];
+  const modes: GameMode[] = ['classique', 'inversé', 'leet', 'memoire', 'blind', 'endless', 'fixe', 'chiffres', 'miroir'];
 
   return (
     <div className="flex justify-center gap-4 p-4 flex-wrap">
