@@ -2,7 +2,7 @@ import React, { useEffect, useState, useRef } from 'react';
 import WordDisplay from './WordDisplay';
 import ParticleEffect from './ParticleEffect';
 import FloatingScore from './FloatingScore';
-import { getRandomWord, modifyWord, calculateScore, computeWpm } from '../utils/gameUtils';
+import { getRandomWord, modifyWord, calculateScore, computeWpm, resetFixeSequence } from '../utils/gameUtils';
 import { PlayMode } from '../types/GameMode';
 import { GameResult } from '../types/GameResult';
 import { useI18n } from '../lib/i18n';
@@ -64,6 +64,7 @@ const GameScreen: React.FC<GameScreenProps> = ({ onGameEnd, selectedMode, onStop
 
 
   useEffect(() => {
+    if (selectedMode === 'fixe') resetFixeSequence();
     generateNewWord();
     inputRef.current?.focus();
 
@@ -234,6 +235,11 @@ const GameScreen: React.FC<GameScreenProps> = ({ onGameEnd, selectedMode, onStop
   }, [selectedMode, showWord]);
 
   useEffect(() => {
+    // Avant que le premier mot soit généré, modifiedWord est encore vide :
+    // ne rien valider, sinon une entrée vide "" === "" déclenche une fausse
+    // réussite qui saute le tout premier mot de la partie.
+    if (!modifiedWord) return;
+
     const cleanedInput = userInput.trim().toLowerCase();
     const cleanedTarget = modifiedWord.toLowerCase();
 

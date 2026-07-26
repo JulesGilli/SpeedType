@@ -107,11 +107,24 @@ const shuffle = <T,>(arr: T[]): T[] => {
 // Sac mélangé par mode : on épuise tout le pool avant de répéter un mot.
 const bags: Partial<Record<GameMode, string[]>> = {};
 
+// Mode Fixe : pas de mélange du tout, on avance dans la liste dans l'ordre,
+// toujours le même, pour que la partie soit identique à chaque fois.
+let fixeIndex = 0;
+export const resetFixeSequence = () => { fixeIndex = 0; };
+
 // Tire un mot pour un mode donné, sans répétition tant que le pool n'est pas épuisé.
 // Accepte aussi les modes hardcore (chaos/sudden) -> pool commun.
 export const getRandomWord = (mode: string = 'classique') => {
   // Mode Chiffres : rien à mémoriser, on génère un nombre à la volée.
   if (mode === 'chiffres') return getRandomNumber();
+
+  // Mode Fixe : ordre fixe et déterministe, jamais mélangé.
+  if (mode === 'fixe') {
+    const list = MODE_WORDS.fixe;
+    const word = list[fixeIndex % list.length];
+    fixeIndex++;
+    return word;
+  }
 
   let bag = bags[mode as GameMode];
   if (!bag || bag.length === 0) {
