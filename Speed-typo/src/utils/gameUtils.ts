@@ -1,128 +1,110 @@
 import { GameMode } from '../types/GameMode';
 
-// Pool commun, partagé par tous les modes : 100 % références françaises
-// version Gen Z (TikTok, Twitch/YouTube, rap actuel, jeux, anime, foot, vie de
-// lycéen/étudiant). Pas de refs de darons : ni vieille télé, ni vieux ciné, ni BD.
+// Pool commun, partagé par tous les modes : des répliques, sons viraux et
+// expressions qu'on se balance sur TikTok / Twitter et dans la vraie vie.
+// La vibe : des PHRASES qu'on dit, pas des noms propres (pas de liste de
+// streamers, de rappeurs ou de jeux — ça fait catalogue de geek).
 // Règles d'écriture : minuscules, sans accents, sans tirets, sans chiffres
-// (lettres + espaces + quelques apostrophes) pour une frappe fluide.
+// (lettres + espaces + apostrophes).
 const COMMON_WORDS = [
-  // TikTok / argot
-  "quoicoubeh", "apagnan", "feur", "stiti", "hein deux", "crampte", "t'as les cramptes",
-  "masterclass", "dinguerie", "quelle dinguerie", "banger", "pepite", "aura", "plus mille aura",
-  "moins mille aura", "le goat", "goatesque", "pookie", "le sang", "sang de la veine", "la mif",
-  "frerot", "frero", "poto", "mon gate", "wesh", "wesh alors", "wesh la team", "ca dit quoi",
-  "bien ou bien", "trkl", "tkt frerot", "c'est gere", "azy", "jpp", "askip", "jsp", "osef",
-  "balek", "mdr", "ptdr", "en vrai", "en sah", "du coup", "genre", "en mode", "de ouf",
-  "truc de ouf", "de fou", "truc de malade", "grave", "archi", "c'est carre", "valide",
-  "je valide", "c'est incr", "le seum", "j'ai le seum", "cheh", "miskine", "la hess", "belek",
-  "chelou", "relou", "abuse", "mytho", "gros mytho", "la genance", "malaisant", "cringe",
-  "en pls", "au bout de ma vie", "je crie", "je hurle", "aled", "oskour", "dead ca",
-  "c'est ciao", "eclate au sol", "eclatax", "lunaire", "le crush", "ghoste", "red flag",
-  "green flag", "delulu", "pick me", "bestie", "pnj", "comportement de pnj",
-  "personnage principal", "le lore", "plot twist", "starter pack", "ok boomer", "ratio", "flop",
-  "gros flop", "sah quel plaisir", "claquettes chaussettes", "en goumin", "dans la sauce",
-  "du sale", "la moula", "izi", "bg", "trop bg", "la daronne", "le daron", "oui chef", "goleri",
-  "les bails", "le charbon", "je charbonne", "mindset",
+  // Sons viraux et répliques
+  "just vibing", "chill chill", "degat degat", "madame la directrice", "wsh pelo",
+  "poudre de perlimpinpin", "des chevals", "c'est les tenebres", "for sure", "six seven",
+  "test cedric", "quoicoubeh", "apagnan", "t'as les cramptes", "crampte", "sah quel plaisir",
+  "mais c'etait sur en fait", "pas venue ici pour souffrir", "non mais allo quoi",
+  "chef un petit verre on a soif", "pognon de dingue", "je traverse la rue",
+  "c'est notre projet", "la republique c'est moi", "ca va bien se passer", "bonsoir non",
+  "le pire c'est qu'il a raison", "la vie c'est pas un kiwi", "c'est marseille bebe",
+  "ici c'est paris", "wesh alors", "le j c'est le s", "ekip", "la mala", "binks",
+  "second poteau pavard", "siuuu",
+  // Quoi ? Feur.
+  "feur", "quoi feur", "pour feur", "oui stiti", "stiti", "hein deux", "non bril",
+  "commandant cousteau",
+  // Ça dit quoi
+  "wesh", "wsh", "wesh la team", "wesh la zone", "wsh bg", "ca dit quoi", "bien ou bien",
+  "bien ou quoi", "c'est comment", "on dit quoi", "la forme ou quoi", "trkl", "trkl et toi",
+  "au calme", "tranquille au calme", "on chill", "on vibe", "ca vibe", "bonne vibe",
+  "tu vois la vibe", "tu vois le genre", "t'as capte", "tu captes", "t'as la vision", "t'as vu",
+  "allez ca part", "allez ciao", "c'est ciao", "la bise", "coeur sur toi", "force a toi",
+  "que de la force", "que du love", "big up", "on est ensemble", "on est la", "on lache rien",
+  "on se capte", "a plus dans le bus",
+  // Les potes
+  "pelo", "poto", "frerot", "frero", "frate", "oh frate", "le sang", "sang de la veine",
+  "la mif", "mon reuf", "mon gars sur", "mon gate", "bestie", "la team", "les reufs", "gros",
+  "bg", "trop bg", "un pain", "la boulangerie est ouverte", "le crush", "le boss", "le patron",
+  "le goat", "goatesque", "la daronne", "le daron",
+  // Réactions
+  "masterclass", "dinguerie", "quelle dinguerie", "c'est une dinguerie", "banger", "pepite",
+  "c'est pepite", "ca regale", "ca give", "au prime", "c'est carre", "carre", "valide",
+  "je valide", "c'est valide", "c'est incr", "c'est le feu", "c'est lourd", "du lourd",
+  "c'est propre", "c'est sale", "du sale", "c'est violent", "trop fort", "il est chaud",
+  "en legende", "une frappe", "une tuerie", "de ouf", "truc de ouf", "de fou",
+  "truc de malade", "grave", "archi", "trop vrai", "tellement vrai", "pas faux",
+  "il a pas tort", "j'avoue", "en vrai", "en sah", "du coup", "genre", "en mode", "apres hein",
+  "enfin bref", "voila quoi", "bah oui", "bah non", "ah ouais chaud", "ah ouais quand meme",
+  "mais nan", "nan mais serieux", "t'es serieux la", "t'as peur", "c'est pour me tuer",
+  "en sueur", "y'a pas a", "je crie", "je hurle", "je suis au sol", "j'suis dead", "dead ca",
+  "t'as trop dead ca", "jpp", "mdr", "ptdr", "aled", "oskour", "en pls", "au bout de ma vie",
+  "j'ai perdu ma dignite", "le respect est mort", "lunaire", "solaire", "c'est lunaire",
+  "on n'est pas pret", "attends la fin", "litteralement moi", "c'est tellement toi", "aura",
+  "plus mille aura", "moins mille aura", "points d'aura", "aura farming", "battle d'aura",
+  "pookie", "delulu", "red flag", "green flag", "hot take", "une take", "pnj",
+  "comportement de pnj", "le lore", "plot twist", "starter pack", "t'as pas la ref",
+  "pas sur la meme timeline", "tout whippin", "ok boomer",
+  // Le seum
+  "le seum", "j'ai le seum", "cheh", "bien fait", "miskine", "la hess", "c'est la hess",
+  "c'est chaud", "trop chaud", "abuse", "t'abuses", "chelou", "relou", "trop relou",
+  "ca me saoule", "tu me saoules", "la flemme", "j'ai la flemme", "flemme de ouf",
+  "pas le time", "bof", "pas ouf", "c'est mid", "sans plus", "cringe", "malaisant",
+  "la genance", "en goumin", "goumin", "dans la sauce", "c'est gate", "ca part en vrille",
+  "ca part loin", "c'est la merde", "c'est quoi ce bordel", "il se passe quoi",
+  "j'ai rien compris", "quelqu'un m'explique", "balek", "osef", "askip", "jsp", "belek", "izi",
+  "azy", "tkt", "tkt frerot", "c'est gere", "c'est r", "ca va aller",
+  // Vannes et clashs
+  "ratio", "flop", "gros flop", "floper", "eclate au sol", "claque au sol", "eclatax",
+  "t'es guez", "t'es cooked", "cooked", "t'es fini", "c'est termine", "redescends",
+  "redescends frerot", "tu forces", "arrete de forcer", "le forceur", "on va se detendre",
+  "calme toi", "du calme", "mytho", "gros mytho", "arrete de mytho", "il a du vice", "bouffon",
+  "gros bouffon", "quel clown", "guignol", "tocard", "t'es qui toi", "on te connait pas",
+  "qui t'a demande", "on t'a pas sonne", "t'as cru quoi", "tu vas faire quoi",
+  "viens on s'explique", "touche de l'herbe", "va dormir", "rentre chez toi", "degage",
+  "casse toi", "ferme la", "ta gueule", "ferme ta gueule", "nique ta mere", "ntm",
+  "bat les couilles", "casse couilles", "putain", "putain mec", "fait chier", "skill issue",
+  "rage quit", "gg", "ez", "noob", "go next",
+  // Parole
+  "source tkt", "trust", "je te jure", "tu jures", "sur ma vie", "crois moi", "cap ou pas cap",
+  "pas cap", "tu preferes", "action ou verite", "info ou intox",
+  // En cours
+  "madame j'ai fini", "c'est pas moi madame", "madame il copie", "c'est note",
+  "ca compte dans la moyenne", "prof absent", "viens on seche", "heure de colle",
+  "mot dans le carnet", "j'ai oublie mon cahier", "y'a controle", "parcoursup", "pronote",
+  "bac blanc", "la cantine", "cour de recre",
+  // Les darons
+  "c'est pas versailles ici", "range ta chambre", "t'as fait tes devoirs",
+  "eteins ton telephone", "a table", "on verra", "parce que c'est comme ca",
+  "demande a ton pere", "je compte jusqu'a trois", "quand j'avais ton age",
+  "tant que tu vis sous mon toit",
+  // Chef, un grec
+  "oui chef", "merci chef", "chef un grec", "salade tomate oignon", "sauce algerienne",
+  "sauce blanche harissa", "sur place ou a emporter", "tacos trois viandes", "crousty",
+  "un grec", "t'as pas un chargeur", "t'as pas un euro", "plus de batterie",
+  "un pourcent de batterie", "partage de co", "t'as la co",
   // Réseaux
-  "la trend", "pour toi", "fyp", "pov", "storytime", "grwm", "un edit", "live tiktok",
-  "lien en bio", "pouce bleu", "lache un like", "abonne toi", "active la cloche",
-  "code createur", "code promo", "video sponso", "le drama", "se faire cancel", "clash",
-  "thread", "en tt", "bait", "rage bait", "snap", "les flammes", "snap score", "bereal", "insta",
-  "story privee", "viens dm", "laisse en vu", "message vocal", "groupe de classe", "vinted",
-  "spotify wrapped", "partage de connexion", "batterie faible", "mode avion", "chatgpt",
-  "demande a chatgpt",
-  // Twitch / YouTube
-  "squeezie", "yo tout le monde", "qui est l'imposteur", "gp explorer", "inoxtag", "kaizen",
-  "michou", "team crouton", "lebouseuh", "valouzz", "gotaga", "doigby", "kameto",
-  "karmine corp", "kcorp", "blue wall", "prime", "zerator", "zevent", "zlan", "trackmania cup",
-  "aminematue", "stream for humanity", "eleven all stars", "billy", "flamby", "anyme", "maghla",
-  "baghera", "horty", "ponce", "etoiles", "mister mv", "antoine daniel", "domingo", "popcorn",
-  "joyca", "mastu", "seb la frite", "mister v", "amixem", "mcfly et carlito", "tibo inshape",
-  "enorme et sec", "lena situations", "hugo decrypte", "legend", "vilebrequin", "multipla",
-  "cyprien", "natoo", "le rire jaune", "wankil studio", "locklear", "fuze", "furious jumper",
-  "frigiel", "siphano", "aypierre", "fanta et bob", "david lafarge", "salut a tous les amis",
-  "feldup", "micode", "konbini", "le tchat", "les viewers", "sub goal", "le modo", "ban def",
-  "la rediff", "clippe ca", "les drops", "raid",
-  // Jargon gaming / esport
-  "gg", "gg wp", "bien joue", "ez", "noob", "tryhard", "rage quit", "afk", "go next",
-  "ff quinze", "nerf", "buff", "trop fume", "trop cheate", "broken", "smurf", "hard carry",
-  "jungle diff", "skill issue", "one shot", "clutch", "ace", "no scope", "spawn kill",
-  "sale campeur", "main yasuo", "otp", "la meta", "tier list", "god tier", "speedrun",
-  "world record", "glitch", "patch note", "mise a jour", "skin", "pay to win", "free to play",
-  "ranked", "elo hell", "top frag", "kda", "report", "mute all", "ca lag", "le ping",
-  "deco reco", "setup", "pc gamer", "clavier mecanique", "la manette bug", "game pass",
-  "soldes steam", "discord", "viens vocal", "serveur discord", "vitality", "zywoo", "solary",
-  "gentle mates", "la lfl", "kings league",
-  // Jeux
-  "fortnite", "bus de combat", "la tempete", "passe de combat", "v bucks", "tilted",
-  "minecraft", "creeper", "enderman", "ender dragon", "netherite", "redstone", "villageois",
-  "herobrine", "survie hardcore", "roblox", "robux", "brookhaven", "brawl stars", "corbac",
-  "trophees", "clash royale", "la buche", "chevaucheur de cochon", "mega chevalier", "pekka",
-  "elixir", "roi qui rit", "clash of clans", "fut champions", "pack opening", "walkout",
-  "mode carriere", "rocket league", "quel arret", "league of legends", "pentakill", "valorant",
-  "spike posee", "counter strike", "rush b", "gta six", "gta rp", "among us", "imposteur",
-  "reunion d'urgence", "mario kart", "carapace bleue", "zelda", "animal crossing",
-  "elden ring", "silksong", "clair obscur", "expedition", "esquie", "trackmania",
-  "geometry dash", "subway surfers", "warzone", "goulag", "genshin", "gacha", "lethal company",
-  "fnaf", "backrooms", "geoguessr", "dofus", "wakfu", "iop", "bouftou", "kamas",
-  "lapins cretins", "bwaaah", "just dance", "switch deux", "ps cinq", "paris games week",
-  // Pokémon en VF
-  "pikachu", "salameche", "carapuce", "bulbizarre", "dracaufeu", "rondoudou", "ronflex",
-  "magicarpe", "leviator", "evoli", "psykokwak", "tortank", "miaouss", "ectoplasma",
-  "attrapez les tous", "team rocket", "bourg palette", "cartes pokemon", "booster",
-  "pokemon go",
-  // Anime / manga
-  "one piece", "chapeau de paille", "fruit du demon", "roi des pirates", "luffy", "zoro",
-  "gear cinq", "haki des rois", "le scan", "pas de spoil", "naruto", "multi clonage",
-  "rasengan", "sharingan", "hokage", "dragon ball", "sangoku", "vegeta", "kamehameha",
-  "super saiyan", "attaque des titans", "eren", "livai", "demon slayer", "jujutsu kaisen",
-  "gojo", "sukuna", "extension du territoire", "hunter x hunter", "solo leveling", "leve toi",
-  "shonen", "isekai", "otaku", "cosplay", "japan expo", "crunchyroll", "webtoon", "manga",
-  // Rap / musique
-  "jul", "le j c'est le s", "bande organisee", "tchikita", "sch", "mathafack", "ninho", "gazo",
-  "la drill", "tiakola", "meuda", "theodora", "kongolese sous bbl", "bouyon", "kompa", "niska",
-  "pouloulou", "damso", "nekfeu", "orelsan", "basique", "pnl", "qlf", "au dd", "hamza",
-  "sauce god", "sdm", "bolide allemand", "werenoi", "plk", "petrouchka", "zola", "laylow",
-  "luidji", "josman", "vald", "lorenzo", "la feve", "yame", "becane", "gambi", "la mano", "tif",
-  "aya nakamura", "djadja", "copines", "angele", "stromae", "papaoutai", "wejdene", "anissa",
-  "eva queen", "ronisia", "gims", "sois pas timide", "dadju", "tayc", "franglish",
-  "joe dwet file", "naps", "la kiffance", "soolking", "bigflo et oli", "santa",
-  "pierre garnier", "helena", "star academy", "zaho de sagazan", "trei degete", "oxyz",
-  "bye bye", "lujipeka",
-  // Séries / ciné / humour
-  "koh lanta", "denis brogniart", "les poteaux", "lupin", "omar sy", "skam france", "en place",
-  "les segpa", "bac nord", "amour ouf", "monte cristo", "pierre niney", "squid game",
-  "un deux trois soleil", "casa de papel", "bella ciao", "stranger things", "mercredi",
-  "paul mirabel", "panayotis", "redouane bougheraba", "djimo", "roman frayssinet", "ines reg",
-  "paillettes kevin", "laura felpin", "fary", "montreux comedy", "c'est pas sorcier",
-  "code lyoko", "xana", "totally spies", "miraculous", "ladybug", "chat noir",
-  "oggy et les cafards", "titeuf", "foot deux rue", "galactik football", "gulli", "kirikou",
-  // Sport
-  "mbappe", "kyks", "dembele", "ballon d'or", "champions d'europe", "ici c'est paris",
-  "luis enrique", "desire doue", "barcola", "zaire emery", "droit au but", "le classico",
-  "griezmann", "grizou", "giroud", "ngolo kante", "second poteau pavard", "champions du monde",
-  "deux etoiles", "allez les bleus", "benzema", "zizou", "siuuu", "lamine yamal", "petit pont",
-  "pleine lucarne", "un five", "maillot floque", "wembanyama", "wemby", "leon marchand",
-  "jo de paris", "phryge", "teddy riner", "antoine dupont", "ciryl gane", "bon gamin",
-  "benoit saint denis", "cedric doumbe", "ufc paris", "pierre gasly", "isack hadjar",
-  "formule un",
-  // Bouffe
-  "tacos trois viandes", "sauce algerienne", "sauce fromagere", "crousty", "kebab", "un grec",
-  "salade tomate oignon", "cheese naan", "tenders", "bucket kfc", "mcdo", "nuggets",
-  "mcflurry", "big mac", "burger king", "smash burger", "bubble tea", "matcha latte",
-  "chocolat dubai", "crookie", "buldak", "takis", "monster", "red bull", "oasis tropical",
-  "capri sun", "ice tea peche", "pates au beurre", "pates carbo", "le crous",
-  "repas a un euro", "kinder bueno", "crepe nutella", "chocapic", "pom potes", "uber eats",
-  "chocolatine", "pain au chocolat", "raclette",
-  // Vie de lycéen / étudiant
-  "parcoursup", "pronote", "bac blanc", "grand oral", "le brevet", "heure de colle",
-  "cour de recre", "partiels", "le rattrapage", "alternance", "rapport de stage",
-  "job etudiant", "les apl", "pass culture", "le permis", "code de la route", "trottinette",
-  "imagine r", "ouigo", "blablacar", "confinement", "cours en distanciel", "attestation",
-  "basic fit", "aller a la salle", "prise de masse", "la seche", "whey", "creatine",
-  "jour de jambes", "developpe couche", "strava", "nike tn", "air force one",
-  "survet lacoste", "sacoche", "doudoune", "jean baggy", "tote bag", "labubu", "airpods",
-  "shein", "le taff",
+  "pov", "storytime", "la trend", "pour toi", "lien en bio", "abonne toi", "lache un like",
+  "active la cloche", "partie deux", "identifie ton pote", "ignorer le message",
+  "laisse en vu", "viens dm", "story privee", "message vocal", "les flammes", "le drama",
+  "se faire cancel", "rage bait", "en tt", "mode avion",
+  // Ça rime
+  "t'inquiete paupiette", "a l'aise blaise", "tranquille emile", "ca roule ma poule",
+  "cool raoul", "relax max",
+  // Du sud
+  "tarpin", "tarpin bien", "degun", "on craint degun", "fada", "t'es fada", "peuchere", "minot",
+  "chocolatine", "pain au chocolat",
+  // La vie
+  "le charbon", "je charbonne", "mindset", "le taff", "la moula", "claquettes chaussettes",
+  "les bails", "c'est quoi les bails", "goleri", "c'est goleri", "enorme et sec", "basic fit",
+  "aller a la salle", "jour de jambes", "le crous", "repas a un euro", "pates au beurre",
+  "les apl", "le permis",
 ];
 
 // Mots spécifiques à chaque mode, pour varier le ressenti d'un mode à l'autre.
@@ -132,6 +114,8 @@ const MODE_WORDS: Record<GameMode, string[]> = {
     "nouveau record", "premier sang", "tir en pleine tete", "code de triche",
     "point de sauvegarde", "vie bonus", "niveau suivant", "combo parfait", "victoire royale",
     "top un", "dans le mille", "remontada", "fin de partie",
+    // Réplique trop longue pour les autres modes : réservée au Classique.
+    "des chevals qui appellent des chevals",
   ],
   leet: [
     "mot de passe", "wifi public", "vpn gratuit", "mode sombre", "ecran bleu", "adresse ip",
@@ -144,7 +128,7 @@ const MODE_WORDS: Record<GameMode, string[]> = {
     "streamer", "influenceur",
   ],
   memoire: [
-    "vibe", "mood", "clip", "sub", "vocal", "story", "like", "notif", "emote", "meme",
+    "vibe", "mood", "clip", "chill", "vocal", "story", "like", "notif", "pelo", "meme",
     "troll", "hype", "spam", "wifi", "appli", "swipe",
   ],
   blind: [
@@ -156,17 +140,17 @@ const MODE_WORDS: Record<GameMode, string[]> = {
   // joueurs finissent par la connaître par cœur et exploser leurs scores.
   // (Longueur moyenne gardée proche de l'ancienne liste pour des scores comparables.)
   fixe: [
-    "wesh", "seum", "cheh", "feur", "aura", "goat", "ratio", "flop", "noob", "nerf",
+    "wesh", "seum", "cheh", "feur", "aura", "goat", "ratio", "flop", "pelo", "gang",
     "mdr", "jpp", "ouf", "izi", "tkt", "grave", "archi", "carre", "poto", "frerot",
-    "chef", "sauce", "dofus", "wakfu", "wemby", "ciao", "banger", "pepite", "kebab", "tacos",
-    "pookie", "apagnan", "crampte", "valide", "stiti", "issou",
+    "chef", "sauce", "chill", "degat", "binks", "ciao", "banger", "pepite", "kebab", "tacos",
+    "pookie", "apagnan", "crampte", "valide", "stiti", "frate",
   ],
   chiffres: [], // généré à la volée (nombres de 3 à 8 chiffres)
   // Mode Miroir : mots simples d'un seul tenant (le joueur doit les taper à l'envers).
   miroir: [
-    "tacos", "kebab", "crousty", "squeezie", "insta", "story", "fortnite", "emote", "minecraft",
-    "ratio", "flop", "aura", "goat", "wesh", "seum", "cheh", "feur", "poto", "manga", "pseudo",
-    "avatar", "pikachu", "michou", "inoxtag",
+    "tacos", "kebab", "crousty", "tranquille", "insta", "story", "frerot", "chill", "dinguerie",
+    "ratio", "flop", "aura", "goat", "wesh", "seum", "cheh", "feur", "poto", "pelo", "degat",
+    "tarpin", "bouffon", "flemme", "banger",
   ],
 };
 
@@ -190,6 +174,10 @@ const shuffle = <T,>(arr: T[]): T[] => {
   }
   return a;
 };
+
+// Longueur max par mode : une longue réplique est injouable quand le mot disparaît
+// (Mémoire / Chaos) ou quand le temps par mot est compté (Blitz).
+const MAX_LEN: Record<string, number> = { memoire: 20, chaos: 20, blitz: 24 };
 
 // Sac mélangé par mode : on épuise tout le pool avant de répéter un mot.
 const bags: Partial<Record<GameMode, string[]>> = {};
@@ -218,7 +206,10 @@ export const getRandomWord = (mode: string = 'classique') => {
     // Les modes autonomes n'utilisent QUE leur propre liste (pas les mots communs).
     const base = DEDICATED_ONLY.includes(mode as GameMode) ? [] : COMMON_WORDS;
     // Set : un mot présent dans les deux listes ne sort qu'une fois par tour de sac.
-    bag = shuffle([...new Set([...base, ...(MODE_WORDS[mode as GameMode] ?? [])])]);
+    const max = MAX_LEN[mode] ?? Infinity;
+    bag = shuffle(
+      [...new Set([...base, ...(MODE_WORDS[mode as GameMode] ?? [])])].filter((w) => w.length <= max)
+    );
     bags[mode as GameMode] = bag;
   }
   return bag.pop() as string;
@@ -227,11 +218,11 @@ export const getRandomWord = (mode: string = 'classique') => {
 // Mots courts (≤ 6 lettres) pour les bonus du mode Blitz : doivent rester rapides à taper.
 const SHORT_WORDS = [
   'wesh', 'seum', 'cheh', 'feur', 'aura', 'goat', 'ratio', 'flop', 'gg', 'ez',
-  'noob', 'nerf', 'buff', 'lag', 'bg', 'mdr', 'ptdr', 'jpp', 'tkt', 'azy',
-  'izi', 'ouf', 'grave', 'archi', 'carre', 'poto', 'gros', 'chef', 'sauce', 'dofus',
-  'wakfu', 'iop', 'kamas', 'jul', 'wemby', 'ciao', 'stiti', 'valide', 'afk', 'ace',
-  'diff', 'carry', 'smurf', 'skin', 'clip', 'sub', 'snap', 'insta', 'pnj', 'lore',
-  'vibe', 'mood', 'issou', 'kebab', 'tacos', 'grec', 'crous', 'pepite', 'banger', 'pookie',
+  'noob', 'pelo', 'gang', 'lag', 'bg', 'mdr', 'ptdr', 'jpp', 'tkt', 'azy',
+  'izi', 'ouf', 'grave', 'archi', 'carre', 'poto', 'gros', 'chef', 'sauce', 'chill',
+  'degat', 'ekip', 'binks', 'ciao', 'stiti', 'valide', 'frate', 'tarpin', 'degun', 'fada',
+  'flemme', 'bof', 'wsh', 'sah', 'trkl', 'pnj', 'lore', 'vibe', 'mood', 'cooked',
+  'kebab', 'tacos', 'grec', 'crous', 'pepite', 'banger', 'pookie', 'mytho', 'clown', 'trust',
 ];
 
 // Tire un mot court au hasard (bonus Blitz).

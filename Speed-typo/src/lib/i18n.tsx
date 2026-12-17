@@ -164,10 +164,10 @@ const fr: Dict = {
   diff_difficile: 'Difficile',
   diff_extreme: 'Extrême',
   msg1: 'Masterclass absolue ! +1000 d’aura, t’es le GOAT du clavier !',
-  msg2: 'Quelle dinguerie ! T’es goatesque, on valide de fou.',
+  msg2: 'Quelle dinguerie ! For sure, on valide de fou.',
   msg3: 'Propre, c’est carré. Solide perf !',
   msg4: 'Pas mal ! Encore un peu de charbon et t’es dans le top.',
-  msg5: 'Éclaté au sol… skill issue. Allez, go next !',
+  msg5: 'Éclaté au sol… dégât dégât. Allez, on relance !',
 };
 
 const MODE_LABELS: Record<GameMode, string> = { classique: 'Classique', inversé: 'Inversé', leet: 'Leet', memoire: 'Mémoire', blind: 'Blind', endless: 'Phrase infinie', fixe: 'Fixe', chiffres: 'Chiffres', miroir: 'Miroir' };
@@ -210,20 +210,20 @@ export interface ChallengeI18nInput {
 // Phrases du mode "Phrase infinie" (lettres + espaces + apostrophes, sans
 // accents pour une frappe fluide).
 export const ENDLESS_PHRASES: string[] = [
-  'le goat se leve a midi et commande un tacos trois viandes sauce algerienne',
+  'wsh pelo on est la just vibing chill chill au calme sans pression',
   'ne fais jamais confiance a un poto qui repond feur a chaque question',
-  'squeezie lance un nouveau concept et tout le tchat devient completement fou',
-  "ce soir c'est crousty entre potes puis ranked jusqu'au bout de la nuit",
-  'mon duo a encore perdu le top un a cause du wifi de sa grand mere',
-  "parcoursup m'a mis en attente alors je charbonne sur le clavier",
-  'tape vite et laisse les mots tomber comme la pluie un soir de zevent',
-  'garde ton calme respire et enchaine les frappes comme un pro de la kcorp',
-  'il a pose un ratio si violent que tout le tchat a spam des feur',
+  "madame la directrice c'est pas moi je vous jure j'etais meme pas la",
+  'degat degat il a pose un ratio si violent que tout le monde est au sol',
+  "c'est pas des chevaux c'est des chevals qui appellent des chevals",
+  "tout ca c'est de la poudre de perlimpinpin frerot redescends un peu",
+  'tape vite et laisse les mots tomber on est ensemble on lache rien',
+  'chef un grec salade tomate oignon sauce algerienne sur place merci chef',
+  "t'as cru que la vie c'etait un kiwi mais non c'est la hess mon reuf",
   'ton aura grimpe de mille points a chaque combo parfait alors continue',
-  'quoicoubeh et apagnan ont rendu fous tous les profs de la cour de recre',
-  "encore une game et j'arrete c'est ce que je dis depuis quatre heures",
-  'le prof a dit de ranger les telephones mais pronote vient de sonner',
-  'un vrai tryhard ne regarde jamais ses touches il sent le rythme du clavier',
+  'quoi feur comment dant cousteau oui stiti hein deux et ca recommence',
+  "encore une partie et j'arrete c'est ce que je dis depuis quatre heures",
+  "la flemme de ouf mais on charbonne quand meme parce que c'est carre",
+  "c'est pas versailles ici eteins la lumiere et range ta chambre",
 ];
 
 interface I18nValue {
