@@ -47,7 +47,7 @@ export const CATALOG: CardDef[] = [
   { id: 'flamme', word: 'flamme', kind: 'attack', rarity: 'rare', damage: 15, cooldownMs: 2600 },
   { id: 'foudre', word: 'foudre', kind: 'attack', rarity: 'rare', damage: 18, cooldownMs: 3200 },
   { id: 'tempete', word: 'tempete', kind: 'attack', rarity: 'epic', damage: 26, cooldownMs: 4800 },
-  { id: 'doom', word: 'doom', kind: 'attack', rarity: 'legendary', damage: 55, cooldownMs: 12000 },
+  { id: 'doom', word: 'zizou', kind: 'attack', rarity: 'legendary', damage: 55, cooldownMs: 12000 },
 
   // --- Défenses ---
   { id: 'parade', word: 'parade', kind: 'defense', rarity: 'common', defense: 'destroy', cooldownMs: 2400 },
@@ -132,7 +132,7 @@ export const BOSS_PHASES: BossPhase[] = [
     salvoSize: 5, salvoGapMs: 200, volleyIntervalMs: 3400, shieldedChance: 0.45,
     incantation: { everyMs: 10000, castMs: 3300, damage: 999 } },
   // 9 — Régén + enrage + incantation : mur.
-  { name: 'VOIDLORD', emoji: '👾', maxHp: 740, travelMs: 2200, damage: 23, color: '#d946ef', goldReward: 370,
+  { name: 'NEANTOR', emoji: '👾', maxHp: 740, travelMs: 2200, damage: 23, color: '#d946ef', goldReward: 370,
     salvoSize: 5, salvoGapMs: 200, volleyIntervalMs: 3200, shieldedChance: 0.45, regenPerSec: 6,
     enrageAtMs: 10000, enrageMult: 0.6, incantation: { everyMs: 11000, castMs: 3300, damage: 999 } },
   // 10 — OMEGA : tout à la fois. Le sommet.
@@ -150,17 +150,18 @@ export const GOLD_PER_DAMAGE = 0.5;
 
 // Incantations à taper pour contrer le coup fatal (distinctes des mots de cartes).
 export const INCANTATION_WORDS = [
-  'extinction', 'cataclysme', 'supernova', 'anathema', 'oblivion', 'apocalypse', 'maelstrom',
+  'extinction', 'cataclysme', 'supernova', 'apocalypse', 'malediction', 'abracadabra',
+  'quoicoubeh', 'kamoulox',
 ];
 export const randomIncantation = () =>
   INCANTATION_WORDS[Math.floor(Math.random() * INCANTATION_WORDS.length)];
 
 // Mots affichés sur les projectiles du boss : le joueur peut les TAPER pour
 // détruire l'attaque individuellement. Aucun ne doit coïncider avec un mot de
-// carte (sinon ambiguïté) — d'où l'absence de 'rage'/'doom' ici.
+// carte (sinon ambiguïté) — d'où l'absence de 'rage'/'zizou' ici.
 export const BOSS_ATTACK_WORDS = [
-  'crash', 'virus', 'lag', 'glitch', 'hex', 'spam', 'bug', 'wipe', 'void', 'panic',
-  'freeze', 'hack', 'curse', 'dread', 'venom', 'sludge', 'toxic', 'decay', 'plague', 'sting',
+  'crash', 'virus', 'lag', 'glitch', 'spam', 'bug', 'hack', 'troll', 'seum', 'cheh',
+  'flop', 'feur', 'tacle', 'poisse', 'venin', 'peste', 'toxique', 'malus', 'ratio', 'hess',
 ];
 export const randomBossWord = () =>
   BOSS_ATTACK_WORDS[Math.floor(Math.random() * BOSS_ATTACK_WORDS.length)];

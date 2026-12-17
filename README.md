@@ -1,6 +1,6 @@
 # SpeedType
 
-SpeedType est un jeu web de rapidité et de précision au clavier, développé en React et TypeScript. Il propose plusieurs modes de jeu, un classement en ligne, des défis mensuels et une interface multilingue. Projet personnel en développement continu.
+SpeedType est un jeu web de rapidité et de précision au clavier, développé en React et TypeScript. Il propose plusieurs modes de jeu, un classement en ligne, des défis mensuels et un contenu 100 % français, bourré de références. Projet personnel en développement continu.
 
 ## Démo
 
@@ -12,7 +12,7 @@ Jouer en ligne : [julesgilli.github.io/SpeedType](https://julesgilli.github.io/S
 - **Classements en ligne** : hebdomadaire, mensuel et tout temps, gérés via Supabase
 - **Défis mensuels** : 10 quêtes renouvelées chaque mois, points attribués selon la difficulté et la précocité, avec un classement dédié
 - **Comptes utilisateurs** : connexion via Google (OAuth)
-- **Multilingue** : Français, English, Español, Deutsch, Italiano
+- **100 % français** : interface, mots et phrases bourrés de références françaises (TikTok, gaming, rap, télé, ciné, BD), des plus récentes aux plus vieilles
 - **Interface animée** : fond shader (Dither), chute des mots validés, écran d'introduction interactif
 - **Scoring temps réel** : combos, score dynamique et WPM en direct
 

@@ -305,7 +305,7 @@ const GameScreen: React.FC<GameScreenProps> = ({ onGameEnd, selectedMode, onStop
                 : effectType === 'great' ? 'text-purple-500 text-5xl font-bold'
                   : 'text-blue-400 text-4xl'}
             `}>
-              {effectType === 'epic' ? 'EPIC COMBO!' : effectType === 'great' ? 'Great Combo!' : 'Good!'}
+              {effectType === 'epic' ? t('comboEpic') : effectType === 'great' ? t('comboGreat') : t('comboGood')}
             </div>
           </>
         )}

@@ -1,7 +1,7 @@
 // ---------------------------------------------------------------------------
 // Mode Boss Battle — progression persistée en localStorage.
 // Or, cartes possédées (avec niveau), deck équipé. Indépendant du backend :
-// cette progression est locale au navigateur (comme st_bg_enabled / st_lang).
+// cette progression est locale au navigateur (comme st_bg_enabled).
 // ---------------------------------------------------------------------------
 import {
   STARTER_DECK,

@@ -9,7 +9,6 @@ import LeaderboardDock from './components/LeaderboardDock';
 import RankingDock from './components/RankingDock';
 import Background from './components/Background';
 import BackgroundToggle from './components/BackgroundToggle';
-import LanguageSelector from './components/LanguageSelector';
 import HardcoreButton from './components/HardcoreButton';
 import AuthBar from './components/AuthBar';
 import AuthModal from './components/AuthModal';
@@ -196,14 +195,13 @@ function App() {
                 <div className="fixed top-4 right-4 z-50">
                   <AuthBar onRequestAuth={() => setShowAuthModal(true)} />
                 </div>
-                <LanguageSelector />
                 <BackgroundToggle enabled={bgEnabled} onToggle={toggleBackground} />
                 {/* Crédit discret vers le site de l'auteur, sous l'option de fond. */}
                 <a
                   href="https://www.gillijules.com/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="fixed top-28 left-4 z-50 text-[11px] text-gray-500/70 hover:text-gray-300 transition-colors"
+                  className="fixed top-16 left-4 z-50 text-[11px] text-gray-500/70 hover:text-gray-300 transition-colors"
                 >
                   gillijules.com
                 </a>

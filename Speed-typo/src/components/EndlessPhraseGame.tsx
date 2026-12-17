@@ -10,7 +10,7 @@ interface EndlessPhraseGameProps {
 
 const GAME_DURATION = 60;
 
-// Construit un long flux de texte en piochant des phrases (de la langue) au hasard.
+// Construit un long flux de texte en piochant des phrases au hasard.
 const buildStream = (phrases: string[]): string => {
     let text = '';
     while (text.length < 2200) {
@@ -21,23 +21,22 @@ const buildStream = (phrases: string[]): string => {
 };
 
 const EndlessPhraseGame: React.FC<EndlessPhraseGameProps> = ({ onGameEnd, onStop }) => {
-    const { t, lang } = useI18n();
+    const { t } = useI18n();
     // Option : retirer les apostrophes (certains claviers/navigateurs les gèrent mal).
     const [noApostrophe, setNoApostrophe] = useState(
         () => localStorage.getItem('st_endless_no_apos') === 'true'
     );
     const phrase = useMemo(() => {
-        const src = ENDLESS_PHRASES[lang] ?? ENDLESS_PHRASES.en;
-        const arr = noApostrophe ? src.map(p => p.replace(/['’]/g, '')) : src;
+        const arr = noApostrophe ? ENDLESS_PHRASES.map(p => p.replace(/['’]/g, '')) : ENDLESS_PHRASES;
         return buildStream(arr);
-    }, [lang, noApostrophe]);
+    }, [noApostrophe]);
     const [index, setIndex] = useState(0);
     const [errors, setErrors] = useState(0);
     const [wrong, setWrong] = useState(false);
     const [timeLeft, setTimeLeft] = useState(GAME_DURATION);
     const indexRef = useRef(0);
 
-    // Rebuild du texte (langue ou option apostrophe) => on repart du début.
+    // Rebuild du texte (option apostrophe) => on repart du début.
     useEffect(() => {
         indexRef.current = 0;
         setIndex(0);
