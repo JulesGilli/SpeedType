@@ -110,7 +110,7 @@ const fr: Dict = {
   bossTutIncantT: 'Coup fatal',
   bossTutIncantD: 'Quand le boss charge une incantation, tape vite le mot affiché avant la fin de la barre — sinon c’est la mort instantanée.',
   bossTutGoldT: 'Or & cartes',
-  bossTutGoldD: 'Franchir une phase rapporte de l’or, et même en perdant tu en gagnes selon les dégâts. Dépense-le pour améliorer tes cartes ou ouvrir des boosters (cartes rares comme « zizou »).',
+  bossTutGoldD: 'Franchir une phase rapporte de l’or, et même en perdant tu en gagnes selon les dégâts. Dépense-le pour améliorer tes cartes ou ouvrir des boosters (cartes rares comme « goat »).',
   bossTutPhasesT: '10 phases',
   bossTutPhasesD: 'Le boss a 10 phases, chacune un boss plus coriace (salves, régénération, enrage…). Va le plus loin possible !',
   bossTypePlaceholder: 'Tape une carte (attaque, parade, soin…)',
@@ -164,10 +164,10 @@ const fr: Dict = {
   diff_difficile: 'Difficile',
   diff_extreme: 'Extrême',
   msg1: 'Masterclass absolue ! +1000 d’aura, t’es le GOAT du clavier !',
-  msg2: 'Quelle dinguerie ! Même Perceval dirait que c’est pas faux.',
-  msg3: 'Propre, carré dans l’axe. Ça passe crème !',
-  msg4: 'Pas mal ! Encore un peu de farm et tu passes PGM.',
-  msg5: 'Cheh… mais sur un malentendu, ça peut marcher. Retente !',
+  msg2: 'Quelle dinguerie ! T’es goatesque, on valide de fou.',
+  msg3: 'Propre, c’est carré. Solide perf !',
+  msg4: 'Pas mal ! Encore un peu de charbon et t’es dans le top.',
+  msg5: 'Éclaté au sol… skill issue. Allez, go next !',
 };
 
 const MODE_LABELS: Record<GameMode, string> = { classique: 'Classique', inversé: 'Inversé', leet: 'Leet', memoire: 'Mémoire', blind: 'Blind', endless: 'Phrase infinie', fixe: 'Fixe', chiffres: 'Chiffres', miroir: 'Miroir' };
@@ -210,19 +210,19 @@ export interface ChallengeI18nInput {
 // Phrases du mode "Phrase infinie" (lettres + espaces + apostrophes, sans
 // accents pour une frappe fluide).
 export const ENDLESS_PHRASES: string[] = [
-  "le goat se leve a l'aube pour aller chercher sa baguette et sa chocolatine",
+  'le goat se leve a midi et commande un tacos trois viandes sauce algerienne',
   'ne fais jamais confiance a un poto qui repond feur a chaque question',
-  "perceval repete que c'est pas faux mais il n'a toujours rien compris",
-  "ce soir c'est raclette entre potes puis une game de dofus jusqu'au matin",
-  'le pere fouras garde la cle pendant que passe partout court dans le fort',
-  'asterix boit la potion magique et obelix repart avec trois sangliers',
+  'squeezie lance un nouveau concept et tout le tchat devient completement fou',
+  "ce soir c'est crousty entre potes puis ranked jusqu'au bout de la nuit",
+  'mon duo a encore perdu le top un a cause du wifi de sa grand mere',
+  "parcoursup m'a mis en attente alors je charbonne sur le clavier",
   'tape vite et laisse les mots tomber comme la pluie un soir de zevent',
-  'garde ton calme respire et enchaine les frappes comme un champion du monde',
-  "numerobis a fini le palais dans les temps et sans l'aide d'amonbofis",
+  'garde ton calme respire et enchaine les frappes comme un pro de la kcorp',
+  'il a pose un ratio si violent que tout le tchat a spam des feur',
   'ton aura grimpe de mille points a chaque combo parfait alors continue',
-  'quoicoubeh et apagnan ont remplace le wesh alors de la cour de recre',
-  "fred et jamy t'expliquent pourquoi tes doigts vont plus vite que le camion",
-  'le skyblog est mort mais on lache encore des coms sous les videos',
+  'quoicoubeh et apagnan ont rendu fous tous les profs de la cour de recre',
+  "encore une game et j'arrete c'est ce que je dis depuis quatre heures",
+  'le prof a dit de ranger les telephones mais pronote vient de sonner',
   'un vrai tryhard ne regarde jamais ses touches il sent le rythme du clavier',
 ];
 

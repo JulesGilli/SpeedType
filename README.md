@@ -12,7 +12,7 @@ Jouer en ligne : [julesgilli.github.io/SpeedType](https://julesgilli.github.io/S
 - **Classements en ligne** : hebdomadaire, mensuel et tout temps, gérés via Supabase
 - **Défis mensuels** : 10 quêtes renouvelées chaque mois, points attribués selon la difficulté et la précocité, avec un classement dédié
 - **Comptes utilisateurs** : connexion via Google (OAuth)
-- **100 % français** : interface, mots et phrases bourrés de références françaises (TikTok, gaming, rap, télé, ciné, BD), des plus récentes aux plus vieilles
+- **100 % français** : interface, mots et phrases bourrés de références françaises version Gen Z (TikTok, Twitch/YouTube, rap, jeux, anime, foot)
 - **Interface animée** : fond shader (Dither), chute des mots validés, écran d'introduction interactif
 - **Scoring temps réel** : combos, score dynamique et WPM en direct
 
